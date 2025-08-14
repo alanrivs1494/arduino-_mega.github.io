@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Arduino Mega - 5 Semáforos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f0f4f8, #e6f0fa);
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #0078d7, #00a8ff);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            font-style: italic;
+        }
+        section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            animation: fadeInUp 0.8s ease-in-out;
+        }
+        h2 {
+            color: #0078d7;
+            border-left: 5px solid #00a8ff;
+            padding-left: 10px;
+        }
+        ul {
+            line-height: 1.8;
+        }
+        pre {
+            background-color: #1e1e1e;
+            color: #dcdcdc;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        .integrantes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .integrante {
+            background: #f8fbff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .integrante:hover {
+            transform: translateY(-5px);
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #0078d7, #00a8ff);
+            color: white;
+            margin-top: 20px;
+        }
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Proyecto Arduino Mega - 5 Semáforos</h1>
+        <p>Secuencias luminosas con Arduino Mega y maqueta</p>
+    </header>
+
+    <section>
+        <h2>Relatoría</h2>
+        <p>
+           Primero escogimos nuestro proyecto, que terminó siendo 5 semáforos basados en los que se encuentran en la Maxi Despensa en Villa Nueva. 
+           En base a eso, se empezó a juntar dinero para poder comprar materiales, con un gasto aproximado de Q300.
+           Después de comprar los materiales, nos reunimos en casa de un compañero para hacer la maqueta junto con el ensamble de los 5 semáforos.
+           Nos tomó un aproximado de 3 horas para hacer todo el proyecto en grupo.
+        </p>
+    </section>
+
+    <section>
+        <h2>Integrantes del Grupo</h2>
+        <div class="integrantes">
+            <div class="integrante">Kathy Ocoix</div>
+            <div class="integrante">Marlon Ordoñez</div>
+            <div class="integrante">Alfredo Ramazzini</div>
+            <div class="integrante">Alan Rivas</div>
+            <div class="integrante">Bryan Rosales</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Materiales Electrónicos</h2>
+        <ul>
+            <li>Aprox. 40 cables jumpers (macho-macho)</li>
+            <li>Placa Arduino Mega</li>
+            <li>Aprox. 15 LEDs</li>
+            <li>Cautín</li>
+            <li>Estaño</li>
+        </ul>
+
+        <h2>Materiales de Maqueta</h2>
+        <ul>
+            <li>Duroport</li>
+            <li>Hojas de colores</li>
+            <li>Cajitas recicladas</li>
+            <li>Goma</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Galería de Imágenes</h2>
+        <div class="gallery">
+            <img src="images/i.png" alt="Imagen del montaje 1">
+            <img src="images/im.png" alt="Imagen del montaje 2">
+            <img src="images/ima.png" alt="Imagen del montaje 3">
+            <img src="images/imag.png" alt="Imagen del montaje 4">
+            <img src="images/image.png" alt="Imagen del montaje 5">
+            <img src="images/imagen.png" alt="Imagen del montaje 6">
+            <img src="images/f.png" alt="Imagen del montaje 7">
+            <img src="images/fo.png" alt="Imagen del montaje 8">
+            <img src="images/fot.png" alt="Imagen del montaje 9">
+            <img src="images/foto.png" alt="Imagen del montaje 10">
+            <img src="images/fotog.png" alt="Imagen del montaje 11">
+        </div>
+    </section>
+
+    <section>
+        <h2>Código Arduino</h2>
+        <pre>
+void setup()
+{
+  pinMode(13, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(11, OUTPUT);
+  pinMode(10, OUTPUT);
+  pinMode(9, OUTPUT);
+  pinMode(8, OUTPUT);
+  pinMode(7, OUTPUT);
+  pinMode(6, OUTPUT);
+  pinMode(5, OUTPUT);
+  pinMode(4, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(2, OUTPUT);
+}
+
+void loop()
+{
+  digitalWrite(4,HIGH);
+  digitalWrite(3, LOW);
+  digitalWrite(2, LOW);
+  digitalWrite(5,HIGH);
+  digitalWrite(8,LOW);
+  digitalWrite(6, LOW);
+  digitalWrite(7, LOW);
+  digitalWrite(10, HIGH);
+  digitalWrite(9,LOW);
+  digitalWrite(13, HIGH);
+  delay(5000);
+ 
+  digitalWrite(4, LOW);
+  delay(500);
+  digitalWrite(4,HIGH);
+  delay(500);
+  digitalWrite(4,LOW);
+  delay(500);
+  digitalWrite(4,HIGH);
+  delay(500);
+  digitalWrite(4,LOW);
+  delay(500);
+ 
+  digitalWrite(3, HIGH);
+  delay(1000);
+  digitalWrite(3, LOW);
+  delay(500);
+  digitalWrite(3, HIGH);
+  delay(500);
+  digitalWrite(3, LOW);
+  delay(500);
+  digitalWrite(3, HIGH);
+  delay(500);
+ 
+  digitalWrite(5,HIGH);
+  digitalWrite(8,HIGH);
+  digitalWrite(6, LOW);
+  digitalWrite(7, LOW);
+  digitalWrite(10, LOW);
+  digitalWrite(9,LOW);
+  digitalWrite(3, LOW);
+  digitalWrite(13, HIGH);
+  digitalWrite(2, HIGH);
+  delay(5000);
+ 
+  digitalWrite(8, LOW);
+  delay(500);
+  digitalWrite(8,HIGH);
+  delay(500);
+  digitalWrite(8,LOW);
+  delay(500);
+  digitalWrite(8,HIGH);
+  delay(500);
+ 
+  digitalWrite(10,LOW);
+  digitalWrite(9,HIGH);
+  digitalWrite(8,LOW);
+  digitalWrite(13, HIGH);
+  delay(2000);
+ 
+  digitalWrite(9,LOW);
+  delay(500);
+  digitalWrite(9,HIGH);
+  delay(500);
+  digitalWrite(9,LOW);
+  delay(500);
+  digitalWrite(9,HIGH);
+  delay(500);
+ 
+  digitalWrite(5, LOW);
+  digitalWrite(6, LOW);
+  digitalWrite(7,HIGH);
+  digitalWrite(8, LOW);
+  digitalWrite(10,HIGH);
+  digitalWrite(9, LOW);
+  digitalWrite(13, HIGH);
+  delay(5000);
+ 
+  delay(500);
+  digitalWrite(7, LOW);
+  delay(500);
+  digitalWrite(7, HIGH);
+  delay(500);
+  digitalWrite(7, LOW);
+  delay(500);
+  digitalWrite(7, HIGH);
+  delay(500);
+ 
+  digitalWrite(5, LOW);
+  digitalWrite(6,HIGH);
+  digitalWrite(7, LOW);
+  delay(2000);
+ 
+  digitalWrite(6, LOW);
+  delay(500);
+  digitalWrite(6, HIGH);
+  delay(500);
+  digitalWrite(6, LOW);
+  delay(500);
+  digitalWrite(6, HIGH);
+  delay(500);
+ 
+  digitalWrite(5, HIGH);
+  digitalWrite(6, LOW);
+  digitalWrite(7,LOW);
+  digitalWrite(8, LOW);
+  digitalWrite(10,HIGH);
+  digitalWrite(9, LOW);
+  digitalWrite(11, HIGH);
+  digitalWrite(13, LOW);
+  delay(5000);
+ 
+  digitalWrite(11, LOW);
+  delay(500);
+  digitalWrite(11, HIGH);
+  delay(500);
+  digitalWrite(11, LOW);
+  delay(500);
+  digitalWrite(11, HIGH);
+  delay(500);
+  digitalWrite(11, LOW);
+  delay(500);
+ 
+  digitalWrite(12, HIGH);//semaforo 1
+  delay(1000);
+  digitalWrite(12, LOW);//semaforo 1
+  delay(500);
+  digitalWrite(12, HIGH);//semaforo 1
+  delay(500);
+  digitalWrite(12, LOW);//semaforo 1
+  delay(500);
+  digitalWrite(12, HIGH);//semaforo 1
+  delay(500);
+  digitalWrite(12, LOW);//semaforo 1
+  delay(500);
+}
+    
+        </pre>
+    </section>
+
+    <footer>
+        <p>Proyecto desarrollado por Alan Rivas - 2025</p>
+    </footer>
+</body>
+</html>
